@@ -363,7 +363,11 @@ def run_de(obj: AgroObjective, cfg_override: dict = None) -> dict:
     convergence = []
     t0 = time.perf_counter()
 
-    def callback(xk, **kwargs):
+    def callback(*args, **kwargs):
+        if args:
+            xk = args[0].x if hasattr(args[0], "x") else args[0]
+        else:
+            xk = kwargs["intermediate_result"].x
         J = -obj.objective(np.array(xk))
         convergence.append(float(J))
         return False  # never stop early via callback

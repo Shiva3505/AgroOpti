@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw Kaggle CSVs (download from Kaggle; processed outputs are included)
+data/raw/*.csv
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

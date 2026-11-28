@@ -1,0 +1,101 @@
+# AgroOpti Configuration
+project:
+  name: AgroOpti
+  version: "1.0.0"
+  description: Big Data-Driven Agricultural Decision Support and Resource Optimization Framework
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  external_data: data/external
+  models: models
+  figures: outputs/figures
+  reports: outputs/reports
+  optimization_results: outputs/optimization_results
+
+datasets:
+  crop_production: crop_production.csv
+  crop_yield: crop_yield.csv
+  crop_recommendation: Crop_recommendation.csv
+  fertilizer_train: train.csv
+  fertilizer_test: test.csv
+  state_soil: state_soil_data.csv
+  state_weather: state_weather_data_1997_2020.csv
+
+spark:
+  app_name: AgroOpti-Spark
+  master: local[2]
+  driver_memory: 2g
+  executor_memory: 1g
+  max_result_size: 1g
+
+ml:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  n_estimators: 100
+  yield_model_name: yield_rf_model.pkl
+  crop_model_name: crop_rec_model.pkl
+  fertilizer_model_name: fertilizer_model.pkl
+  yield_mlp_model_name: yield_mlp_model.pkl
+  yield_scaler_name: yield_scaler.pkl
+  crop_scaler_name: crop_scaler.pkl
+  fertilizer_scaler_name: fertilizer_scaler.pkl
+  crop_encoder_name: crop_label_encoder.pkl
+  fertilizer_encoder_name: fertilizer_label_encoder.pkl
+
+optimization:
+  lambda_cost: 0.01
+  n_iterations: 50
+  n_runs: 5
+  random_seed: 42
+
+  # Decision variable bounds
+  bounds:
+    water_min: 100.0       # mm
+    water_max: 800.0       # mm
+    nitrogen_min: 0.0      # kg/ha
+    nitrogen_max: 150.0    # kg/ha
+    phosphorus_min: 0.0    # kg/ha
+    phosphorus_max: 100.0  # kg/ha
+    potassium_min: 0.0     # kg/ha
+    potassium_max: 100.0   # kg/ha
+
+  # Resource unit costs (INR/unit) — user-defined assumptions
+  costs:
+    water: 2.0        # INR per mm irrigation per ha
+    nitrogen: 25.0    # INR per kg N
+    phosphorus: 30.0  # INR per kg P
+    potassium: 20.0   # INR per kg K
+
+  # Default constraints
+  defaults:
+    max_water: 600.0
+    max_nitrogen: 120.0
+    max_phosphorus: 80.0
+    max_potassium: 80.0
+    budget: 15000.0
+
+  # PSO parameters
+  pso:
+    n_particles: 30
+    cognitive: 1.5
+    social: 1.5
+    inertia: 0.7
+    inertia_min: 0.4
+    inertia_max: 0.9
+
+  # GA parameters
+  ga:
+    population_size: 50
+    crossover_prob: 0.8
+    mutation_prob: 0.2
+    tournament_size: 3
+    elite_size: 2
+
+  # DE parameters
+  de:
+    population_size: 30
+    F: 0.8          # mutation factor
+    CR: 0.9         # crossover probability
+    strategy: best1bin
